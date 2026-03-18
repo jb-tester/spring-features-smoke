@@ -11,16 +11,24 @@ import java.util.Map;
 public class MyConfigProperties {
     private boolean flag = false;
     String prop0 = "prop0_default";
+    String prop1;
     Map<String,InnerPojo> pojoMap;
 
-    public MyConfigProperties(boolean flag, String prop0, Map<String, InnerPojo> pojoMap) {
+    // check gutter navigation:
+    // unordered, unclear items
+    public MyConfigProperties(boolean flag, String prop0, String prop1, Map<String, InnerPojo> pojoMap) {
         this.prop0 = prop0;
         this.pojoMap = pojoMap;
         this.flag = flag;
+        prop1 = prop1;
     }
 
     public String getProp0() {
         return prop0;
+    }
+
+    public String getProp1() {
+        return prop1;
     }
 
     public Map<String, InnerPojo> getPojoMap() {

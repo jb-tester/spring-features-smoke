@@ -7,7 +7,14 @@ my:
           str-list:
             - pojo list for key1 element1
             - pojo list for key1 element2
+        key2:
+          str: pojo str for key2
+          str-list:
+            - pojo list for key2 element1
+            - pojo list for key2 element2
+            - pojo list for key2 element3
       prop0: hello!!!
+      prop1: something went wrong
 
 custom:
   config:

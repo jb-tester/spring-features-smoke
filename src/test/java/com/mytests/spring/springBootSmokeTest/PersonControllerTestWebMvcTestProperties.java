@@ -19,13 +19,10 @@ public class PersonControllerTestWebMvcTestProperties {
     @Autowired
     private MockMvc mvc;
 
-
-
     @MockitoBean
     PersonService personService;
     @Test
     public void getAllTest() throws Exception {
-
         mvc.perform(MockMvcRequestBuilders.get("/all").accept(MediaType.APPLICATION_JSON))
                 .andExpect(status().isOk());
     }

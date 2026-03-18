@@ -9,7 +9,7 @@ import org.springframework.scheduling.annotation.Scheduled;
 public class ScheduledMethods {
 
 
-    @Scheduled(fixedRate = 5000)
+    @Scheduled(fixedRate = 50000)
     public void scheduledMethod() {
         System.out.println("Hello from scheduled method");
     }

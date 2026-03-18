@@ -1,10 +1,16 @@
 package com.mytests.spring.springBootSmokeTest.configs;
 
 import com.mytests.spring.springBootSmokeTest.configs.beans.B2;
+import com.mytests.spring.springBootSmokeTest.configs.beans.B3;
+import com.mytests.spring.springBootSmokeTest.configs.beans.B4;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import com.mytests.spring.springBootSmokeTest.configs.beans.B1;
+import org.springframework.context.annotation.Primary;
+
+import java.net.http.HttpClient;
 
 
 @Configuration
@@ -29,5 +35,22 @@ public class MyConfig {
     @Bean
     public B1 mybean12() {
         return new B1("second");
+    }
+
+
+    @Bean
+    @Qualifier("qualified")
+    public B3 qualifiedB3() {
+        return new B3("qualified_b3");
+    }
+    @Bean
+    @Primary
+    public B3 primaryB3() {
+        return new B3("primary_b3");
+    }
+
+    @Bean
+    public B4 bean4(@Qualifier("qualified") B3 b3) {
+        return new B4(b3);
     }
 }
