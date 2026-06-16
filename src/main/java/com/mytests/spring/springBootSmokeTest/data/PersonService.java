@@ -1,6 +1,5 @@
 package com.mytests.spring.springBootSmokeTest.data;
 
-import com.mytests.spring.springBootSmokeTest.events.MyEvent1;
 import com.mytests.spring.springBootSmokeTest.events.PersonCreationEvent;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;

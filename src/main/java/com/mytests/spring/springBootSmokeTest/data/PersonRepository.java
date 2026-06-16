@@ -8,7 +8,8 @@ import org.springframework.data.repository.query.Param;
 import java.util.List;
 
 
-public interface PersonRepository extends CrudRepository<Person, Integer> {
+public interface PersonRepository extends CrudRepository<Person, Integer>
+{
 
     List<Person> findAll();
 
@@ -17,14 +18,22 @@ public interface PersonRepository extends CrudRepository<Person, Integer> {
 
     List<Person> findByAgeGreaterThan(int age);
 
-    List<Person> findByAgeLessThan(int ageIsLessThan);
+    @Query("""
+            select e
+            from Person e
+            where e.age < :age
+            and e.lastname = :lname""")
+    List<Person> findByAgeLessThanAndLastName(@Param("age") int ageIsLessThan, @Param("lname") String lname);
 
+    @Query("select e from Person e " + "where e.firstname = 'john' " + "and e.lastname = 'doe'")
+    List<Person> findDD();
 
     List<Person> getPersonByLastnameAndFirstname(String lastname, String firstname, Sort sort);
     // named native with conventional name
-
     List<Person> findByAge(int age);
     // named jpa with non-conventional name
-
     List<Person> myNamedQuery(String ln);
+
+    @Query(value = "select * from person where lastname = 'doe'", nativeQuery = true)
+    List<Person> someNativeQuery();
 }
