@@ -27,22 +27,25 @@ public class MyConfig {
     public B2 mybean22() {
         return new B2("flag is false or not set");
     }
+
     // multiple beans with the same type but different names
     @Bean
     public B1 mybean11() {
         return new B1("first");
     }
+
     @Bean
     public B1 mybean12() {
         return new B1("second");
     }
 
-
+   // explicit qualifiers and primary
     @Bean
     @Qualifier("qualified")
     public B3 qualifiedB3() {
         return new B3("qualified_b3");
     }
+
     @Bean
     @Primary
     public B3 primaryB3() {
